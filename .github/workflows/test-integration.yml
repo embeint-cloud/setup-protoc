@@ -28,6 +28,8 @@ jobs:
 
       - name: Run action with defaults
         uses: ./ # Use the action from the local path.
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Run protoc
         # Verify that protoc was installed
@@ -79,9 +81,10 @@ jobs:
         uses: ./
         with:
           version: v10.x
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Fail the job if the action run succeeded
-        if: steps.setup-task.outcome == 'success'
+        if: always() && steps.setup-protoc.outcome != 'failure'
         run: |
           echo "::error::The action run was expected to fail, but passed!"
           exit 1
