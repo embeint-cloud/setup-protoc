@@ -75,6 +75,10 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           version: 3.x
 
+      - name: Add user-installed gems to PATH
+        # gem falls back to a user installation when the system gem directory is not writable.
+        run: echo "$(ruby -r rubygems -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -125,6 +129,10 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           version: 3.x
+
+      - name: Add user-installed gems to PATH
+        # gem falls back to a user installation when the system gem directory is not writable.
+        run: echo "$(ruby -r rubygems -e 'puts Gem.user_dir')/bin" >> "$GITHUB_PATH"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
