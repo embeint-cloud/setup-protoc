@@ -46,7 +46,8 @@ jobs:
         runs-on:
           - ubuntu-latest
           - windows-latest
-          - macos-latest
+          # Avoid arm64 runner allocation failures; test.yml retains macOS arm64 coverage.
+          - macos-15-intel
         version:
           - input: v22.x
             expected: "libprotoc 22.5"
